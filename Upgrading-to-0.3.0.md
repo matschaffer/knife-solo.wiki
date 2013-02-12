@@ -1,12 +1,10 @@
-# Solo.rb change to avoid using file_cache_path
+## Solo.rb change to avoid using file_cache_path
 
 This change will require altering existing "kitchens" or other repos that you're using with knife-solo.
 
 In previous versions `solo.rb` was generated as part of the `solo init` or `kitchen` commands. This version of `solo.rb` also overloaded the definition of `file_cache_path` which caused a number of issues (#1, #86, #125, #128, #177)
 
-## Options to upgrade
-
-### Option 1: Standard solo.rb
+### Upgrade Option 1: Standard solo.rb
 
 If your `solo.rb` file looks like the following, delete it
 
@@ -21,7 +19,7 @@ role_path                 "/tmp/chef-solo/roles"
 
 When no `solo.rb` is present `knife cook` will transfer your kitchen to `$HOME/chef-solo` and dynamically generate an approproate `solo.rb` on the server at run time.
 
-### Option 2: Custom solo.rb
+### Upgrade Option 2: Custom solo.rb
 
 If you need a custom `solo.rb` you'll need to also add this line to either your `solo.rb` or your knife config (e.g. `./.chef/knife.rb`, `~/.chef/knife.rb`).
 
