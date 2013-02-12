@@ -29,7 +29,7 @@ knife[:solo_path] = '/tmp/chef-solo'
 
 If knife-solo sees this configuration it will transfer your kitchen to that path on the server.
 
-Note that this configuration is resolved on your workstation so using `ENV['HOME']` or other variables will resolve to your workstation's path (i.e., `/Users/mat` on OS X) so using canonical paths is advisable.
+Note that this configuration is resolved on your workstation so using `ENV['HOME']` or other variables will resolve to your workstation's path (i.e., `/Users/mat` on OS X) so using canonical paths for everything is advisable. This is especially true for the `cookbook_path` which knife-solo will use to determine where to put patch cookbooks.
 
 If you have any questions on this change please [file an issue](/matschaffer/knife-solo/issues) and we'll do our best to find a solution for you.
 
