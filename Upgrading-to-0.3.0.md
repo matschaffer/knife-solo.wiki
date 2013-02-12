@@ -1,4 +1,6 @@
-The update to 0.2.0 has a change which will require altering existing "kitchens" or other repos that you're using with knife-solo.
+# Solo.rb change to avoid using file_cache_path
+
+This change will require altering existing "kitchens" or other repos that you're using with knife-solo.
 
 In previous versions `solo.rb` was generated as part of the `solo init` or `kitchen` commands. This version of `solo.rb` also overloaded the definition of `file_cache_path` which caused a number of issues (#1, #86, #125, #128, #177)
 
