@@ -21,7 +21,7 @@ When no `solo.rb` is present `knife cook` will transfer your kitchen to `$HOME/c
 
 ### Upgrade Option 2: Custom solo.rb
 
-If you need a custom `solo.rb` you'll need to also add this line to either your `solo.rb` or your knife config (e.g. `./.chef/knife.rb`, `~/.chef/knife.rb`).
+If you need a custom `solo.rb` you'll need to also add this line to your knife config (e.g. `./.chef/knife.rb`, `~/.chef/knife.rb`).
 
 ```rb
 knife[:solo_path] = '/tmp/chef-solo'
