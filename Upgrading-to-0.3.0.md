@@ -4,32 +4,22 @@ This change will require altering existing "kitchens" or other repos that you're
 
 In previous versions `solo.rb` was generated as part of the `solo init` or `kitchen` commands. This version of `solo.rb` also overloaded the definition of `file_cache_path` which caused a number of issues (#1, #86, #125, #128, #177)
 
-### Upgrade Option 1: Standard solo.rb
+Starting from v0.3.0.pre3 knife-solo dynamically generates the `solo.rb` for the node. The local cookbook, role, etc. directories have to be specified in standard knife configuration (e.g. `./.chef/knife.rb`, `~/.chef/knife.rb`). The directories are now by default uploaded to `~/chef-solo` on the node (to avoid security problems with old default, `/tmp/chef-solo`). This directory can be specified using `knife solo cook --provisioning-path` or by `knife[:provisioning_path]` configuration option in knife.rb.
 
-If your `solo.rb` file looks like the following, delete it
+You can generate a simple _./.chef/knife.rb_ using `knife solo init`.  
 
+An example `knife.rb` could look like this:
 ```rb
-file_cache_path           "/tmp/chef-solo"
-data_bag_path             "/tmp/chef-solo/data_bags"
-encrypted_data_bag_secret "/tmp/chef-solo/data_bag_key"
-cookbook_path             [ "/tmp/chef-solo/site-cookbooks",
-                            "/tmp/chef-solo/cookbooks" ]
-role_path                 "/tmp/chef-solo/roles"
+knife[:provisioning_path] = "/home/user/solo"
+
+cookbook_path ["../common-cookbooks", "site-cookbooks"]
+role_path     nil
+data_bag_path "data_bags"
+encrypted_data_bag_secret "#{ENV['HOME']}/.chef/data_bag_key"
 ```
 
-When no `solo.rb` is present `knife cook` will transfer your kitchen to `$HOME/chef-solo` and dynamically generate an approproate `solo.rb` on the server at run time.
-
-### Upgrade Option 2: Custom solo.rb
-
-If you need a custom `solo.rb` you'll need to also add this line to your knife config (e.g. `./.chef/knife.rb`, `~/.chef/knife.rb`).
-
-```rb
-knife[:solo_path] = '/tmp/chef-solo'
-```
-
-If knife-solo sees this configuration it will transfer your kitchen to that path on the server.
-
-Note that this configuration is resolved on your workstation so using `ENV['HOME']` or other variables will resolve to your workstation's path (i.e., `/Users/mat` on OS X) so using canonical paths for everything is advisable. This is especially true for the `cookbook_path` which knife-solo will use to determine where to put patch cookbooks.
+As you can see, the directories and files can now also be outside of the current directory (i.e. "kitchen").
+It is also worth noting that the default values provided by Knife/Chef are most probably not what you want, so a custom knife.rb is normally needed.
 
 If you have any questions on this change please [file an issue](/matschaffer/knife-solo/issues) and we'll do our best to find a solution for you.
 
