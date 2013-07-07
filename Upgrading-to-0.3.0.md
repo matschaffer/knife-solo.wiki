@@ -21,6 +21,12 @@ encrypted_data_bag_secret "#{ENV['HOME']}/.chef/data_bag_key"
 As you can see, the directories and files can now also be outside of the current directory (i.e. "kitchen").
 It is also worth noting that the default values provided by Knife/Chef are most probably not what you want, so a custom knife.rb is normally needed.
 
+## Removal of librarian-chef dependency
+
+knife-solo 0.3.0 supports both librarian and berkshelf, but neither are required. If you previously used librarian-chef with knife-solo please make sure that your copy of the gem is installed and up to date.
+
+## Questions?
+
 If you have any questions on this change please [file an issue](/matschaffer/knife-solo/issues) and we'll do our best to find a solution for you.
 
 Thanks!
