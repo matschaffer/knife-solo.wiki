@@ -10,7 +10,7 @@ Rules to select the default action (first one that matches):
    3. If librarian-chef is found, default to `--librarian`. I.e. generate Cheffile etc.
    4. Default to `--no-berkshelf --no-librarian`, but maybe display some information to promote the use of one or the other?
 
-# TODO: note about knife.rb options
+_**TODO: note about knife.rb options**_
 
 ## Cook command
 
