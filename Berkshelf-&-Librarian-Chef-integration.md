@@ -27,7 +27,7 @@ knife[:librarian] = false
 * Disabled if "berkshelf" gem is not installed
 * Installs/vendors the cookbooks to a directory whose path
     - can be specified with `knife[:berkshelf_path]` (`init` sets it to "cookbooks" to follow the convention of "cookbooks" vs. "site-cookbooks")
-    - defaults to _~/.berkshelf/knife-solo/\<hash\>/_, where _\<hash\>_ is calculated from the absolute path of the kithcen
+    - defaults to _~/.berkshelf/knife-solo/\<hash\>/_, where _\<hash\>_ is calculated from the absolute path of the kitchen
 * Adds the path automatically to `cookbook_path` array so it will be uploaded and configured to the node
 
 ### Librarian-Chef integration
